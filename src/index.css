@@ -1,0 +1,140 @@
+:root {
+  /* ───── Theme tokens (cool indigo + cyan) ───── */
+
+  /* Surfaces */
+  --color-bg-app: #0b1020;
+  --color-bg-panel: #151c33;
+  --color-bg-panel-alt: #1a2244;
+  --color-bg-elevated: #202a4a;
+  --color-bg-glass: rgba(231, 236, 255, 0.06);
+  --color-bg-glass-strong: rgba(231, 236, 255, 0.1);
+  --color-bg-overlay: rgba(7, 10, 24, 0.72);
+  --color-bg-code-1: #0e1529;
+  --color-bg-code-2: #070c1c;
+
+  /* Text */
+  --color-text-primary: #e7ecff;
+  --color-text-secondary: #aeb8e0;
+  --color-text-muted: #8390bd;
+  --color-text-strong: #ffffff;
+  --color-text-inverse: #0b1020;
+
+  /* Borders */
+  --color-border-soft: rgba(148, 163, 210, 0.18);
+  --color-border-strong: rgba(148, 163, 210, 0.36);
+  --color-border-focus: #22d3ee;
+
+  /* Brand / accents */
+  --color-accent-indigo: #6366f1;
+  --color-accent-indigo-strong: #4f46e5;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-cyan-strong: #06b6d4;
+  --color-accent-cyan-light: #a5f3fc;
+  --color-accent-violet: #a855f7;
+  --color-brand-gradient: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+  --color-brand-gradient-strong: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+
+  /* Status */
+  --color-success: #10b981;
+  --color-success-strong: #059669;
+  --color-success-surface: rgba(16, 185, 129, 0.14);
+  --color-success-text: #6ee7b7;
+  --color-warning: #f59e0b;
+  --color-warning-surface: rgba(245, 158, 11, 0.16);
+  --color-warning-text: #fcd34d;
+  --color-danger: #f43f5e;
+  --color-danger-surface: rgba(244, 63, 94, 0.16);
+  --color-danger-text: #fda4af;
+
+  /* Ball types (colour + icon pairs elsewhere keep accessibility) */
+  --color-ball-default: #cbd2f0;
+  --color-ball-portal: #a855f7;
+  --color-ball-center: #10b981;
+  --color-ball-negative: #f43f5e;
+
+  /* Board-specific */
+  --color-board-pin: #64d9f0;
+  --color-board-bucket: #22d3ee;
+  --color-board-bucket-hot: #fbbf24;
+  --color-board-input-label: #e7ecff;
+  --color-board-bg-top: #0d1428;
+  --color-board-bg-bottom: #05091a;
+
+  /* Shadows */
+  --shadow-panel: 0 18px 40px rgba(5, 8, 20, 0.5);
+  --shadow-panel-soft: 0 10px 22px rgba(5, 8, 20, 0.35);
+  --shadow-elevated: 0 24px 54px rgba(5, 8, 20, 0.55);
+  --shadow-glow-indigo: 0 0 0 2px rgba(99, 102, 241, 0.45);
+  --shadow-glow-cyan: 0 0 0 2px rgba(34, 211, 238, 0.55);
+  --shadow-cyan-ring: 0 0 0 6px rgba(34, 211, 238, 0.22);
+
+  /* Radii */
+  --radius-lg: 1.4rem;
+  --radius-md: 1rem;
+  --radius-sm: 0.6rem;
+  --radius-pill: 999px;
+
+  font-family:
+    "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(99, 102, 241, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 110%, rgba(34, 211, 238, 0.18), transparent 48%),
+    var(--color-bg-app);
+  background-attachment: fixed;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1.1;
+  color: var(--color-text-strong);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+}
+
+p,
+li {
+  font-size: 1rem;
+}
+
+#root {
+  min-height: 100vh;
+}

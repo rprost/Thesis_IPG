@@ -1,0 +1,137 @@
+[
+  {
+    "id": "variables",
+    "courseOrderLabel": "1. Muutujad ja avaldised",
+    "title": "Muutujad ja avaldised",
+    "moduleName": "Portaali valimine",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["var-p0-read", "var-p0-trace", "var-p0-write"],
+        "goalText": "Õpi masinat sihtima, valides sisendi.",
+        "nextActionText": "Lauale ilmus portaal. Proovi seda sihtida käsuga choose_input(1), choose_input(2) või choose_input(3) enne drop_ball()-i.",
+        "suggestedSnippet": "choose_input(2)\ndrop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["var-p1-read", "var-p1-repair", "var-p1-combine"],
+        "goalText": "Salvesta aktiivne portaal muutujasse ja siis sihi selle poole.",
+        "nextActionText": "Kasuta muutujat, et salvestada portal_side, seejärel anna see muutuja edasi choose_input()-ile ja lase pall.",
+        "suggestedSnippet": "target = portal_side\nchoose_input(target)\ndrop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side"],
+    "supportUpgradeIds": ["extra_line", "portal_overcharge"],
+    "machineObjectiveText": "Anna aktiivsele portaalile muutuja nimi ja saada pall teadlikult sellesse portaali.",
+    "boardMeaningText": "portal_side ütleb, kumb portaal on aktiivne: 1 = vasak, 3 = parem. Salvesta väärtus muutujasse enne kasutamist.",
+    "unlockSpotlightText": "Nüüd saad lugeda portal_side-i. Salvesta see muutujasse ja anna nimi edasi choose_input(...)-ile."
+  },
+  {
+    "id": "conditions",
+    "courseOrderLabel": "2. Tingimuslaused",
+    "title": "Tingimuslaused",
+    "moduleName": "Palli eelvaade",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["cond-p0-read", "cond-p0-repair", "cond-p0-trace"],
+        "goalText": "Kasuta if-i, et negatiivsed pallid vahele jätta.",
+        "nextActionText": "Kasuta if-i negatiivsete pallide vahelejätmiseks ja seejärel drop_ball()-i, et järgmine pall lasta.",
+        "suggestedSnippet": "if next_ball == negative_ball:\n    skip_ball()\ndrop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["cond-p1-read", "cond-p1-trace", "cond-p1-write"],
+        "goalText": "Kasuta if/else-i, et negatiivsed pallid vahele jätta ja ülejäänud keskmise kaudu lasta.",
+        "nextActionText": "Kasuta if-i negatiivsete pallide vahelejätmiseks ja else-i, et ülejäänud läbi sisendi 2 (keskmine) lasta.",
+        "suggestedSnippet": "if next_ball == negative_ball:\n    skip_ball()\nelse:\n    choose_input(2)\n    drop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["next_ball", "portal_ball", "center_ball", "negative_ball"],
+    "supportUpgradeIds": ["queue_peek", "center_bonus"],
+    "machineObjectiveText": "Kasuta if-i, et negatiivsed pallid vahele jätta ja head alles hoida.",
+    "boardMeaningText": "next_ball näitab järgmist palli ette. 🔴 Negatiivne = jäta vahele. 🟢 Keskmine = boonus läbi keskmise sisendi. 🟣 Portaal = sihi portaali.",
+    "unlockSpotlightText": "Palli eelvaade on avatud. Loe next_ball-i, võrdle seda ja jäta halvad pallid vahele."
+  },
+  {
+    "id": "functions",
+    "courseOrderLabel": "3. Funktsioonid",
+    "title": "Funktsioonid",
+    "moduleName": "Abilasud",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["func-p0-read", "func-p0-trace", "func-p0-choose"],
+        "goalText": "Kutsu välja valmis abifunktsioon.",
+        "nextActionText": "Kutsu põhiprogrammist follow_portal(), et abifunktsioon palli sihiks.",
+        "suggestedSnippet": "follow_portal()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["func-p1-read", "func-p1-repair", "func-p1-write"],
+        "goalText": "Kirjuta def-i abil oma abifunktsioon.",
+        "nextActionText": "Kirjuta oma abifunktsioon, mis tegeleb nii keskmiste kui ka portaalipallidega, ja kutsu see välja.",
+        "suggestedSnippet": "def smart_shot():\n    if next_ball == center_ball:\n        choose_input(2)\n    else:\n        choose_input(portal_side)\n    drop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball"],
+    "supportUpgradeIds": ["helper_line_capacity", "portal_relay"],
+    "machineObjectiveText": "Kasuta abifunktsiooni, et korduvkasutatavaid taktikaid käivitada.",
+    "boardMeaningText": "Abifunktsiooni kutsed tekitavad tähistatud laske läbi samade sisendite ja portaalide.",
+    "unlockSpotlightText": "Abilasud on avatud. Kutsu follow_portal() või kirjuta oma funktsioon."
+  },
+  {
+    "id": "loops",
+    "courseOrderLabel": "4. Tsüklid",
+    "title": "Tsüklid",
+    "moduleName": "Korduvad lasud",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["loop-p0-read", "loop-p0-trace", "loop-p0-choose"],
+        "goalText": "Korda taktikat for-tsükli abil.",
+        "nextActionText": "Kasuta for ball in range(N):, et ühe käivitusega mitu palli lasta.",
+        "suggestedSnippet": "for ball in range(3):\n    choose_input(portal_side)\n    drop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["loop-p1-read", "loop-p1-trace", "loop-p1-write"],
+        "goalText": "Ühenda tsüklid, tingimused ja abifunktsioon üheks nutikaks programmiks.",
+        "nextActionText": "Kombineeri for-tsükkel abifunktsiooniga, et negatiivsed pallid vahele jätta ja keskmised keskmisele sihtida.",
+        "suggestedSnippet": "for ball in range(4):\n    handle_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball"],
+    "supportUpgradeIds": ["default_feeder"],
+    "machineObjectiveText": "Kasuta for-tsüklit, et käivitada mitme palliga plaan.",
+    "boardMeaningText": "Tsüklid kordavad sinu taktikat mitu korda. continue hüppab kohe järgmise iteratsiooni juurde.",
+    "unlockSpotlightText": "for-tsüklitega saad ühe käivituse jooksul masinat mitu korda toita."
+  },
+  {
+    "id": "lists",
+    "courseOrderLabel": "5. Loendid",
+    "title": "Loendid",
+    "moduleName": "Boonuse otsing",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["list-p0-read", "list-p0-trace", "list-p0-choose"],
+        "goalText": "Koosta arvudest loend ja külasta iga väärtust for-tsükliga.",
+        "nextActionText": "Loo `plan = [1, 2, 3]` ja kasuta `for target in plan:`, et iga väärtuse kohta üks pall lasta.",
+        "suggestedSnippet": "plan = [1, 2, 3]\nfor target in plan:\n    choose_input(target)\n    drop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["list-p1-read", "list-p1-repair", "list-p1-write"],
+        "goalText": "Loe bonus_map-i, leia suurim kordaja ja siht iga pall sellesse sisendisse.",
+        "nextActionText": "Läbi `bonus_map` indeksiga, jäta meelde parim kordaja ja seejärel `choose_input(best_input)`.",
+        "suggestedSnippet": "best = 0\nbest_input = 1\nfor i in range(3):\n    if bonus_map[i] > best:\n        best = bonus_map[i]\n        best_input = i + 1\nchoose_input(best_input)\ndrop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball", "bonus_map"],
+    "supportUpgradeIds": [],
+    "machineObjectiveText": "Iga käivitus loosib sisenditele 1/2/3 juhusliku skoorikordaja. Kasuta loendit, et leida kuum sisend ja sinna sihtida.",
+    "boardMeaningText": "bonus_map on kolmest kordajast koosnev loend, üks iga sisendi kohta. Suurem arv = rohkem punkte. Kuum pesa on sisendi all esile tõstetud.",
+    "unlockSpotlightText": "Loendid on avatud. bonus_map loositakse iga käivituse alguses. Loe seda bonus_map[i] abil, võrdle väärtusi ja siht parimasse."
+  }
+]

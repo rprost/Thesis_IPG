@@ -1,0 +1,37 @@
+[
+  {
+    "id": "extra_line",
+    "title": "Lisarida",
+    "description": "Lisa põhiprogrammi üks rida juurde, et strateegia mahuks mugavamalt ära."
+  },
+  {
+    "id": "portal_overcharge",
+    "title": "Täiendav portaalikoopia",
+    "description": "Iga portaalitabamus loob ühe boonuskoopia rohkem (portaalipallid jagunevad 4 asemel 5 koopiaks)."
+  },
+  {
+    "id": "queue_peek",
+    "title": "Järjekorra eelvaade",
+    "description": "Näita ainult ühe asemel ette järgmised 3 palli."
+  },
+  {
+    "id": "center_bonus",
+    "title": "Keskboonus",
+    "description": "Keskpallid, mis maanduvad kõige keskmisesse auku, teenivad +5 lisapunkti."
+  },
+  {
+    "id": "helper_line_capacity",
+    "title": "Abipuhver",
+    "description": "Anna abiredaktorile kaks lisarida, et pikem taaskasutatav taktika ära mahuks."
+  },
+  {
+    "id": "portal_relay",
+    "title": "Portaalirelee",
+    "description": "Portaalikoopia pallid, mis satuvad uuesti portaali, võivad veel kord jaguneda (üks lisa-ahel, kaugemale mitte)."
+  },
+  {
+    "id": "default_feeder",
+    "title": "Palle igale poole!",
+    "description": "Hall pall kukub passiivselt sisendist 2 iga sekund. Need annavad punkte tavaliselt, aga ei mõjuta sinu õppimisprogressi."
+  }
+]

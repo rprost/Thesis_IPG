@@ -1,0 +1,137 @@
+[
+  {
+    "id": "variables",
+    "courseOrderLabel": "1. Variables and expressions",
+    "title": "Variables and expressions",
+    "moduleName": "Portal chooser",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["var-p0-read", "var-p0-trace", "var-p0-write"],
+        "goalText": "Learn to aim the machine by picking an input.",
+        "nextActionText": "A portal appeared on the board. Try to aim at it with choose_input(1), choose_input(2), or choose_input(3) before drop_ball().",
+        "suggestedSnippet": "choose_input(2)\ndrop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["var-p1-read", "var-p1-repair", "var-p1-combine"],
+        "goalText": "Store the active portal in a variable, then aim at it.",
+        "nextActionText": "Use a variable to store portal_side, then pass that variable to choose_input() and drop a ball.",
+        "suggestedSnippet": "target = portal_side\nchoose_input(target)\ndrop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side"],
+    "supportUpgradeIds": ["extra_line", "portal_overcharge"],
+    "machineObjectiveText": "Name the active portal with a variable and send a ball into it on purpose.",
+    "boardMeaningText": "portal_side tells you which portal is active: 1 = left, 3 = right. Store it in a variable before you use it.",
+    "unlockSpotlightText": "You can now read portal_side. Store it in a variable and pass the name into choose_input(...)."
+  },
+  {
+    "id": "conditions",
+    "courseOrderLabel": "2. Conditionals",
+    "title": "Conditionals",
+    "moduleName": "Ball preview",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["cond-p0-read", "cond-p0-repair", "cond-p0-trace"],
+        "goalText": "Use if to skip negative balls.",
+        "nextActionText": "Use an if to skip negative balls, then drop_ball() to launch the next one.",
+        "suggestedSnippet": "if next_ball == negative_ball:\n    skip_ball()\ndrop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["cond-p1-read", "cond-p1-trace", "cond-p1-write"],
+        "goalText": "Use if/else to skip negative balls and drop the rest through center.",
+        "nextActionText": "Use if to skip negative balls and else to drop the rest through input 2 (center).",
+        "suggestedSnippet": "if next_ball == negative_ball:\n    skip_ball()\nelse:\n    choose_input(2)\n    drop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["next_ball", "portal_ball", "center_ball", "negative_ball"],
+    "supportUpgradeIds": ["queue_peek", "center_bonus"],
+    "machineObjectiveText": "Use if to skip negative balls and keep the good ones.",
+    "boardMeaningText": "next_ball previews the upcoming ball. 🔴 Negative = skip them. 🟢 Center = bonus through center input. 🟣 Portal = aim at portal.",
+    "unlockSpotlightText": "Ball preview is unlocked. Read next_ball, compare it, and skip bad balls."
+  },
+  {
+    "id": "functions",
+    "courseOrderLabel": "3. Functions",
+    "title": "Functions",
+    "moduleName": "Helper shots",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["func-p0-read", "func-p0-trace", "func-p0-choose"],
+        "goalText": "Call a ready-made helper function.",
+        "nextActionText": "Call follow_portal() from your main program to let the helper aim the ball.",
+        "suggestedSnippet": "follow_portal()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["func-p1-read", "func-p1-repair", "func-p1-write"],
+        "goalText": "Write your own helper function using def.",
+        "nextActionText": "Write your own helper that handles center and portal balls, then call it.",
+        "suggestedSnippet": "def smart_shot():\n    if next_ball == center_ball:\n        choose_input(2)\n    else:\n        choose_input(portal_side)\n    drop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball"],
+    "supportUpgradeIds": ["helper_line_capacity", "portal_relay"],
+    "machineObjectiveText": "Use a helper function to launch reusable tactics.",
+    "boardMeaningText": "Helper calls create marked shots through the same inputs and portals.",
+    "unlockSpotlightText": "Helper shots unlocked. Call follow_portal() or write your own function."
+  },
+  {
+    "id": "loops",
+    "courseOrderLabel": "4. Loops",
+    "title": "Loops",
+    "moduleName": "Repeated shots",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["loop-p0-read", "loop-p0-trace", "loop-p0-choose"],
+        "goalText": "Repeat a tactic with a for loop.",
+        "nextActionText": "Use for ball in range(N): to drop multiple balls in one run.",
+        "suggestedSnippet": "for ball in range(3):\n    choose_input(portal_side)\n    drop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["loop-p1-read", "loop-p1-trace", "loop-p1-write"],
+        "goalText": "Combine loops, conditions, and a helper function into one smart program.",
+        "nextActionText": "Combine a for loop with a helper to skip negative balls and aim center ones at center.",
+        "suggestedSnippet": "for ball in range(4):\n    handle_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball"],
+    "supportUpgradeIds": ["default_feeder"],
+    "machineObjectiveText": "Use a for-loop to launch a multi-ball plan.",
+    "boardMeaningText": "Loops repeat your tactic several times. continue skips to the next iteration.",
+    "unlockSpotlightText": "for-loops let you feed the machine many times in one run."
+  },
+  {
+    "id": "lists",
+    "courseOrderLabel": "5. Lists",
+    "title": "Lists",
+    "moduleName": "Bonus lookup",
+    "phases": [
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["list-p0-read", "list-p0-trace", "list-p0-choose"],
+        "goalText": "Build a list of numbers and visit every value with a for loop.",
+        "nextActionText": "Create `plan = [1, 2, 3]` and loop `for target in plan:` to drop one ball per value.",
+        "suggestedSnippet": "plan = [1, 2, 3]\nfor target in plan:\n    choose_input(target)\n    drop_ball()"
+      },
+      {
+        "meterGoal": 2,
+        "masteryTaskIds": ["list-p1-read", "list-p1-repair", "list-p1-write"],
+        "goalText": "Read bonus_map, find the highest multiplier, and aim every ball at that input.",
+        "nextActionText": "Loop `bonus_map` with an index, track the best multiplier, then `choose_input(best_input)`.",
+        "suggestedSnippet": "best = 0\nbest_input = 1\nfor i in range(3):\n    if bonus_map[i] > best:\n        best = bonus_map[i]\n        best_input = i + 1\nchoose_input(best_input)\ndrop_ball()"
+      }
+    ],
+    "visibleStateLabels": ["portal_side", "next_ball", "bonus_map"],
+    "supportUpgradeIds": [],
+    "machineObjectiveText": "Each run randomises a score multiplier for inputs 1/2/3. Use a list to find the hottest one and aim there.",
+    "boardMeaningText": "bonus_map is a list of 3 multipliers, one per input. Higher number = more score. The hot slot is highlighted under its input.",
+    "unlockSpotlightText": "Lists unlocked. bonus_map now randomises each run. Read it with bonus_map[i], compare values, and aim at the best."
+  }
+]

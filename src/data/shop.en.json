@@ -1,0 +1,37 @@
+[
+  {
+    "id": "extra_line",
+    "title": "Extra line",
+    "description": "Add one more main-program line so your strategy fits more comfortably."
+  },
+  {
+    "id": "portal_overcharge",
+    "title": "Extra portal split",
+    "description": "Each portal hit creates one additional bonus ball (portal balls split into 5 instead of 4)."
+  },
+  {
+    "id": "queue_peek",
+    "title": "Queue peek",
+    "description": "Preview the next 3 upcoming balls instead of just the next 1."
+  },
+  {
+    "id": "center_bonus",
+    "title": "Center bonus",
+    "description": "Center balls that land in the centermost bucket score an extra +5 points."
+  },
+  {
+    "id": "helper_line_capacity",
+    "title": "Helper buffer",
+    "description": "Give the helper editor two extra lines for a longer reusable tactic."
+  },
+  {
+    "id": "portal_relay",
+    "title": "Portal relay",
+    "description": "Portal child balls that reach a portal again can split once more (one extra chain, never further)."
+  },
+  {
+    "id": "default_feeder",
+    "title": "Balls everywhere!",
+    "description": "A passive grey ball drops from input 2 every second. They score normally but don't affect your learning progress."
+  }
+]
